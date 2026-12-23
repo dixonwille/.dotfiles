@@ -17,13 +17,13 @@ vim.pack.add({
 ### Updating Plugins to latest
 
 ```vim
-:PackUpdate
+:packupdate
 ```
 
 ### Updating Plugins to match lock file
 
 ```vim
-:PackLock
+:packupdate ++lockfile
 ```
 
 ### Pack Event Handlers

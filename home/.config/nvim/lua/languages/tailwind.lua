@@ -18,7 +18,7 @@ if vim.fn.executable(executable) == 1 then
     -- LSP method, so it isn't in Neovim's list of method names.
     on_init = function(client)
       ---@diagnostic disable-next-line: param-type-mismatch
-      client:notify("css/customDataChanged", { { vim.uri_from_fname(data) } })
+      client:notify("css/customDataChanged", { { vim.uri.from_fname(data) } })
     end,
   }
 end

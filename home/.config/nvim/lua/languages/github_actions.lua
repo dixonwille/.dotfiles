@@ -51,7 +51,7 @@ local function fetch_init_options(root, on_done)
   vim.system({ "gh", "api", "repos/{owner}/{repo}", "--jq", jq }, { cwd = repo_root, text = true }, function(result)
     local ok, repo = pcall(vim.json.decode, result.code == 0 and result.stdout or "")
     if ok and type(repo) == "table" then
-      repo.workspaceUri = vim.uri_from_fname(repo_root)
+      repo.workspaceUri = vim.uri.from_fname(repo_root)
       options.repos = { repo }
     end
     finish()

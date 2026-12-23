@@ -150,9 +150,9 @@ local server = {
         fn(client, result)
       end
     elseif vim.endswith(target, ".csproj") then
-      client:notify("project/open", { projects = { vim.uri_from_fname(target) } })
+      client:notify("project/open", { projects = { vim.uri.from_fname(target) } })
     else
-      client:notify("solution/open", { solution = vim.uri_from_fname(target) })
+      client:notify("solution/open", { solution = vim.uri.from_fname(target) })
     end
   end,
   -- Neovim doesn't offer file watching to servers on Linux (see
@@ -180,7 +180,7 @@ local server = {
           reg.registerOptions.watchers = vim.tbl_filter(function(watcher)
             local base = type(watcher.globPattern) == "table" and watcher.globPattern.baseUri
             if type(base) == "table" then base = base.uri end -- a WorkspaceFolder
-            return not base or vim.uv.fs_stat(vim.uri_to_fname(base)) ~= nil
+            return not base or vim.uv.fs_stat(vim.uri.to_fname(base)) ~= nil
           end, watchers)
         end
       end
@@ -224,7 +224,7 @@ local function pick_solution()
       end
     end
     for buf in pairs(moving) do
-      vim.api.nvim_exec_autocmds("FileType", { group = "nvim.lsp.enable", buffer = buf })
+      vim.api.nvim_exec_autocmds("FileType", { group = "nvim.lsp.enable", buf = buf })
     end
   end)
 end

@@ -14,7 +14,7 @@ local function venv_cmd(tool)
     end
     -- What Neovim passes when cmd is a list, which a function cmd replaces
     return vim.lsp.rpc.start({ cmd, "server" }, dispatchers, {
-      cwd = config.cmd_cwd,
+      cwd = config.cmd_cwd or config.root_dir,
       env = config.cmd_env,
       detached = config.detached,
     })

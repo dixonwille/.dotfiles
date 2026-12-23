@@ -22,10 +22,3 @@ for _, add in ipairs(spellfiles) do
     vim.cmd("silent mkspell! " .. vim.fn.fnameescape(add))
   end
 end
-
--- z= picks a suggestion with fzf-lua; with a count (1z=) it still takes that
--- suggestion directly, as built in
-vim.keymap.set({ "n" }, "z=", function()
-  if vim.v.count > 0 then return vim.cmd("normal! " .. vim.v.count .. "z=") end
-  require("fzf-lua").spell_suggest()
-end, { desc = "Spelling suggestions" })

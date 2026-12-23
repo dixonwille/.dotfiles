@@ -37,7 +37,7 @@ home/.config/nvim/
     │   └── github_actions.lua  # Workflow filetype, actions-languageserver, actionlint
     ├── gotmpl.lua     # Go templates: filetype and rendered-language highlighting
     ├── completion.lua # blink.cmp setup (and why not built-in completion)
-    └── spell.lua      # Spell checking (treesitter regions), word lists, z= picker
+    └── spell.lua      # Spell checking (treesitter regions), word lists
 ```
 
 ## Module Loading
@@ -67,8 +67,8 @@ vim.pack.add({
 })
 ```
 
-Update plugins: `:PackUpdate`
-Match lock file versions: `:PackLock`
+Update plugins: `:packupdate`
+Match lock file versions: `:packupdate ++lockfile`
 
 ## Key Settings
 
